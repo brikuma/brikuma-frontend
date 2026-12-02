@@ -126,3 +126,15 @@ Retain TypeScript 5.9.3. The proposed TypeScript 7.0.2 update removes the JavaSc
 Sources: [React release](https://github.com/react/react/releases/tag/v19.3.1), [Lucide release](https://github.com/lucide-icons/lucide/releases/tag/1.62.0), [user-event release](https://github.com/testing-library/user-event/releases/tag/v14.6.8), [setup-node release](https://github.com/actions/setup-node/releases/tag/v7.1.0), [upload-artifact release](https://github.com/actions/upload-artifact/releases/tag/v7.0.2), [TypeScript 7 migration guidance](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
 
 The installed lockfile and generated notices define the candidate. Audit and application-check results are recorded separately; package metadata alone does not prove application compatibility.
+
+## Security refresh of Next.js and cross-spawn (2026-12-02)
+
+Update Next.js and eslint-config-next to 16.4.5 and the transitive cross-spawn to 7.1.1. The full-tree audit of the previous lockfile also reported ws, glob, minimatch and the typescript-eslint packages: they move to ws 8.23.1, glob 14.0.6, minimatch 11.0.9 and typescript-eslint 8.74.0. The new glob requires path-scurry 3.0.1; brace-expansion 5.1.0, ignore 7.0.17 and semver 7.8.6 are refreshed within ranges that the previous versions also satisfied. The tree gains the development-only package `@isaacs/nonrecursive-glob-match` 1.1.0 (BlueOak-1.0.0, no install script), which minimatch requires. The Sentry packages that Lighthouse brings move to 11.20.0, with `@sentry/conventions` 0.36.0 and the Sentry CLI 0.50.0, because their previous version required glob 13; the nested supports-color 8.1.1 leaves the tree. No direct dependency other than Next.js and eslint-config-next changes, no package install lifecycle script is added, and all updated packages keep their previous license. The Sentry CLI remains a development-only FSL-1.1-Apache-2.0 package.
+
+Regenerate the third-party inventory. Its exact blob is approved in `privacy-policy.json` in the same pull request, unlike the earlier updates. A change of the policy alone cannot pass `required`, because the audit of the previous lockfile fails, and the dependency change cannot pass `privacy`, which uses the base policy. On 2026-12-02 the owner decided to ship both together and to suspend the `privacy` required check only for the merge of this pull request, then restore it. The inventory gains no email address; one attribution leaves with the notice that Next.js no longer bundles.
+
+On this date `npm audit --omit=dev` and the full `npm audit` returned zero vulnerabilities for the candidate lockfile.
+
+The reassessment of the ESLint exception above was due by 2026-10-24 or at the next eslint-config-next release. The installed eslint-plugin-react 7.37.5, eslint-plugin-jsx-a11y 6.10.2 and eslint-plugin-import 2.32.0 still exclude ESLint 10. This update neither renews nor closes the exception; that decision of the owner is pending.
+
+Sources: [Next.js 16.4.5](https://github.com/vercel/next.js/releases/tag/v16.4.5), [cross-spawn metadata](https://registry.npmjs.org/cross-spawn/7.1.1).
