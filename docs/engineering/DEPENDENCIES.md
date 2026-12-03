@@ -138,3 +138,13 @@ On this date `npm audit --omit=dev` and the full `npm audit` returned zero vulne
 The reassessment of the ESLint exception above was due by 2026-10-24 or at the next eslint-config-next release. The installed eslint-plugin-react 7.37.5, eslint-plugin-jsx-a11y 6.10.2 and eslint-plugin-import 2.32.0 still exclude ESLint 10. This update neither renews nor closes the exception; that decision of the owner is pending.
 
 Sources: [Next.js 16.4.5](https://github.com/vercel/next.js/releases/tag/v16.4.5), [cross-spawn metadata](https://registry.npmjs.org/cross-spawn/7.1.1).
+
+## Lucide and Drei Dependabot updates (2026-12-03)
+
+Update lucide-react to 1.84.0 (ISC) and @react-three/drei to 10.7.9 (MIT), the versions of Dependabot's #25 and #22. No other package of the lockfile changes, and neither declares an install script. Lucide 1.84.0 still accepts React 19, and Drei 10.7.9 still accepts React 19, Three >=0.159 and Fiber 9. Every Lucide icon the application imports exists in 1.84.0. Two of them are drawn differently: the question mark of `CircleHelp` and `ShieldQuestion` is redrawn; `AlertTriangle` keeps its shape and gains the class `lucide-triangle-exclamation-point`. Drei 10.7.9 changes only AccumulativeShadows and SoftShadows, which the application does not use.
+
+Regenerate the third-party inventory. Only the version and integrity lines of the two packages change, with Lucide's `copyright.mjs`, which became a re-export of `circle-letter-c.mjs`. The set of email addresses is unchanged. The audit of the previous lockfile was clean, so the exact blob was approved in the base policy first, in a separate pull request, and this change needed no suspended check. On this date `npm audit --omit=dev` and the full `npm audit` returned zero vulnerabilities for the candidate lockfile.
+
+On 2026-12-03 the owner renewed the ESLint exception above. This replaces the decision recorded as pending on 2026-12-02. ESLint 9.39.5 remains a development-only tool, now with eslint-config-next 16.4.5 instead of 16.3.6. The earlier trigger, the next stable eslint-config-next release, has fired several times without closing the gap: eslint-config-next 16.5.0 depends on the same plugin ranges, and eslint-plugin-react 7.37.5, eslint-plugin-jsx-a11y 6.10.2 and eslint-plugin-import 2.32.0 are the latest releases and exclude ESLint 10. The renewal therefore changes the trigger: reassess and close or renew the exception by 2027-01-03, or earlier when stable releases of those three plugins support ESLint 10.
+
+Sources: [Lucide 1.84.0 metadata](https://registry.npmjs.org/lucide-react/1.84.0), [Drei 10.7.9 metadata](https://registry.npmjs.org/@react-three/drei/10.7.9).
