@@ -19,6 +19,9 @@
     },
     "c4f5b13ed0a4be4e239f2c490a59b4895ab5a28a": {
       "private-email": "Exact reviewed third-party notice inventory for next 16.4.5 and cross-spawn 7.1.1. No email address is added; one attribution of a removed notice is dropped, and the notices bundled in next and version and integrity metadata change."
+    },
+    "bbe8c7319d3d4e69b172591641f3b23f223dfe6c": {
+      "private-email": "Exact reviewed third-party notice inventory for Lucide 1.84.0 and Drei 10.7.9. The email set is unchanged; only version, integrity and Lucide's copyright.mjs alias lines change."
     }
   }
 }
