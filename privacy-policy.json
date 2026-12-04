@@ -22,6 +22,9 @@
     },
     "bbe8c7319d3d4e69b172591641f3b23f223dfe6c": {
       "private-email": "Exact reviewed third-party notice inventory for Lucide 1.84.0 and Drei 10.7.9. The email set is unchanged; only version, integrity and Lucide's copyright.mjs alias lines change."
+    },
+    "3c9dcea58b4b91ed531b38a1b0fdcf50d014d6ca": {
+      "private-email": "Exact reviewed third-party notice inventory for vite 8.4.0 and next 16.4.6. The email set is unchanged; only the version and integrity lines of next, @next/env and source-map-js change."
     }
   }
 }
