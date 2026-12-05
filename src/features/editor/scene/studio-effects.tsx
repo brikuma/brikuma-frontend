@@ -77,7 +77,7 @@ export function StudioEffects({
     () => () => {
       if (!resources) return;
       resources.occlusion.dispose();
-      // Three r186 does not include these two owned materials in GTAOPass.dispose.
+      // Three r187 does not include these two owned materials in GTAOPass.dispose.
       resources.occlusion.gtaoMaterial.dispose();
       resources.occlusion.blendMaterial.dispose();
       resources.output.dispose();
