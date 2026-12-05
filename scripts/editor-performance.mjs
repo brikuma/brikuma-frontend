@@ -131,7 +131,7 @@ async function historyCount() {
 async function measureDragLifecycle() {
   await ready();
   await page.getByRole("button", { name: "Top view", exact: true }).click();
-  await page.getByRole("button", { name: "Fit selection", exact: true }).click();
+  await page.getByRole("button", { name: "Focus selection", exact: true }).click();
   await page.getByRole("button", { name: "Move tool", exact: true }).click();
   const canvas = page.locator("canvas"),
     box = await canvas.boundingBox();

@@ -777,7 +777,7 @@ export function ModelViewport(props: ModelViewportProps) {
                 }
                 title={
                   exploded
-                    ? "Close exploded view to move parts"
+                    ? "Assemble the model to move parts"
                     : props.onReposition
                       ? "Pick a piece, preview its new position, then Apply move"
                       : "Drag the selection as a draft on the horizontal grid"
@@ -815,8 +815,7 @@ export function ModelViewport(props: ModelViewportProps) {
           <div className="pointer-events-auto flex items-center gap-1 rounded-lg border bg-surface/95 p-1 shadow-sm">
             <button
               className={`button min-h-9 px-2.5 text-xs ${exploded ? "bg-primary-muted text-primary" : "border-transparent"}`}
-              aria-label="Exploded view"
-              aria-pressed={exploded}
+              aria-label={exploded ? "Assemble model" : "Disassemble model"}
               disabled={failed || !model.instances.length}
               onClick={() => (exploded ? closeAssembly() : openAssembly("layers"))}
             >
@@ -963,8 +962,8 @@ export function ModelViewport(props: ModelViewportProps) {
                   ))}
                 </div>
                 <p className="mt-2 leading-5">
-                  Right drag: orbit. Middle drag or Space + primary drag: pan. F: fit selection. V:
-                  select. G: move. R: rotate the placement or select Rotate. 0/1/2/3:
+                  Right drag: orbit. Middle drag or Space + primary drag: pan. F: focus selection.
+                  V: select. G: move. R: rotate the placement or select Rotate. 0/1/2/3:
                   isometric/front/right/top views. Escape: cancel the current action. Shortcuts
                   apply inside the viewport.
                 </p>
@@ -1186,7 +1185,7 @@ export function ModelViewport(props: ModelViewportProps) {
                 setContextCommands(false);
               }}
             >
-              Fit {selected ? "selection" : "model"}
+              {selected ? "Focus selection" : "Fit model"}
             </button>
             <button
               className="button min-h-10 px-3 text-xs"
@@ -1270,7 +1269,7 @@ export function ModelViewport(props: ModelViewportProps) {
               </select>
               <button
                 className={`button min-h-9 px-2 text-xs ${primaryOrbit && !placement ? "border-primary/30 bg-primary-muted text-primary" : "button-quiet"}`}
-                aria-label="Navigate camera"
+                aria-label="Orbit camera"
                 aria-pressed={primaryOrbit && !placement}
                 onClick={() => {
                   onCancelPlacement?.();
@@ -1312,7 +1311,7 @@ export function ModelViewport(props: ModelViewportProps) {
               </button>
               <button
                 className="button min-h-9 px-2 text-xs"
-                aria-label="Fit selection"
+                aria-label="Focus selection"
                 disabled={
                   !selected || Boolean(focusedLayer && !focusedLayer.partIds.includes(selected))
                 }

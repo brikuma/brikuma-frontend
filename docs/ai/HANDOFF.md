@@ -1,5 +1,9 @@
 # Frontend handoff
 
+## Label in Name checkpoint — 2026-12-04
+
+Dependabot's #33 (axe 4.13.0 → 4.14.1) is red because axe 4.14 checks Label in Name (WCAG 2.5.3). This change fixes the three failing accessibility checks, the structure group row that a further pass found, and two Checks panel buttons that review found in a state the suite does not reach; [acceptance](../delivery/ACCEPTANCE.md#label-in-name-with-axe-4141--2026-12-04) records the elements, the renamed controls, the local 4.14.1 evidence and what was not checked. Its own CI still runs 4.13.0, so it shows no regression only. Next: after it merges, Dependabot rebases #33; merge #33 only when its CI, which then runs 4.14.1 on this source, passes.
+
 ## Full Chromium CI checkpoint — 2026-09-27
 
 The upstream lifecycle patch is committed as `1343bac` and published in frontend PR #1 after all local hooks passed. Both new hosted runs failed; [acceptance](../delivery/ACCEPTANCE.md#full-chromium-ci-browser-selection--2026-09-27) records the remaining navigation stall. [FE-DEC-030](../DECISIONS.md#fe-dec-030-full-chromium-for-ci-browser-journeys) selects Playwright's full Chromium headless channel for the next hosted verification. The root remains pinned to the earlier frontend revision until successful delivery is established. No verified hosted build or performance remedy is claimed.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Make accessible names contain the visible text (WCAG 2.5.3, Label in Name), which axe 4.14 checks. Workspace and catalog cards wrap their link or button around the title (and a catalog card's preview) and stretch it over the card, and a structure group's Select button covers its piece count in the same way. A card's focus ring now shows at its edge, also on cards that clip their overflow. The viewport's Orbit, Focus and Disassemble/Assemble buttons are named after those words, and the Checks panel's conflict and unchecked-piece buttons include the text they show.
+
 - Select Playwright's full Chromium headless browser in CI, including the explicitly WebGL-disabled fallback check.
 
 - Adopt Fiber 9.8.1’s upstream renderer-disposal correction and refresh its resolved dependency evidence and notices. Record full CI browser traces on the first retry following Playwright guidance.

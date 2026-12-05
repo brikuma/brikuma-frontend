@@ -1,4 +1,4 @@
-import { openDetails, openInspector } from "./editor-controls";
+import { clickCard, openDetails, openInspector } from "./editor-controls";
 import counts from "../../src/fixtures/scene-counts.json";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -13,7 +13,14 @@ test("Workspace: resume scratch work with its history, find it in search, and re
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Start from scratch", exact: true }).click();
+  const start = page.getByRole("link", { name: "Start from scratch", exact: true });
+  await expect(start).toBeVisible();
+  // The whole card starts the model: click its description, outside the title link.
+  await clickCard(
+    page,
+    page.getByText("An open canvas and the full part library.", { exact: true }),
+    start,
+  );
   await expect(page.locator(".workbench-shell")).toHaveAttribute("data-count", "0");
   await page.getByRole("button", { name: "Add Brick 2 × 4", exact: true }).click();
   await page.getByRole("button", { name: "Place brick", exact: true }).click();
@@ -54,7 +61,12 @@ test("Workspace: resume scratch work with its history, find it in search, and re
   await expect(current).toContainText("blank-local-1");
   await expect(page.getByRole("link", { name: "Start from scratch", exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Open The courtyard house" })).toBeVisible();
-  await current.getByRole("link", { name: "Resume Untitled exploration" }).click();
+  // The whole card resumes the model: click its revision, outside the title link.
+  await clickCard(
+    page,
+    current.getByText("blank-local-1", { exact: true }),
+    current.getByRole("link", { name: "Resume Untitled exploration" }),
+  );
   await expect(page.locator(".workbench-shell")).toHaveAttribute("data-count", "1");
   await expect(page.locator(".workbench-shell")).toHaveAttribute("data-revision", "blank-local-1");
   await expect(page.getByRole("button", { name: "Undo local edit", exact: true })).toBeDisabled();
@@ -72,7 +84,32 @@ test("FE-002: workspace categories, search, empty state and a direct sample rout
   await page.getByRole("textbox", { name: "Search projects" }).fill("no such model");
   await expect(page.getByRole("heading", { name: "No projects match yet." })).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
-  await page.getByRole("link", { name: "Open The courtyard house" }).click();
+  const open = page.getByRole("link", { name: "Open The courtyard house" });
+  await expect(open).toBeVisible();
+  // Keyboard focus draws the ring on the link's ::after, at the card's edge, where the
+  // card's overflow clip cannot hide it.
+  await open.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(open).toBeFocused();
+  // Reduced motion still leaves a 0.01 ms transition, so wait for the final value.
+  await expect
+    .poll(() =>
+      open.evaluate((link) => {
+        const after = getComputedStyle(link, "::after");
+        return `${after.outlineStyle} ${after.outlineWidth}`;
+      }),
+    )
+    .toBe("solid 2px");
+  // The whole card opens the sample: click its cover, outside the title link.
+  await clickCard(
+    page,
+    page.getByRole("img", {
+      name: "The courtyard house, original brick model preview",
+      exact: true,
+    }),
+    open,
+  );
   await expect(page).toHaveURL(/editor\/\?project=masseria/);
   await expect(
     page.getByRole("heading", { name: "The courtyard house", exact: true, level: 1 }),
@@ -85,7 +122,9 @@ test("FE-006 / EDT-042: protect facade, preview a roof color, accept and undo", 
   await page.goto("/editor/?project=masseria&noWebgl=1");
   await expect(page.getByTestId("piece-count")).toHaveText(String(counts.masseria));
   await page.getByRole("button", { name: "Structure", exact: true }).click();
-  await page.getByRole("button", { name: "Select Facade", exact: true }).click();
+  // The group's row label selects it: click its piece count, beside the Select button.
+  const facade = page.getByRole("button", { name: "Select Facade", exact: true });
+  await clickCard(page, facade.locator("xpath=following-sibling::span[1]"), facade);
   await expect(page.getByRole("combobox", { name: "Selection color", exact: true })).toBeDisabled();
   await expect(page.getByText("Protected scope: the entire edit is blocked.")).toBeVisible();
   await page.getByRole("button", { name: "Select Roof", exact: true }).click();

@@ -1,4 +1,4 @@
-import { openDetails, openInspector } from "./editor-controls";
+import { clickCard, openDetails, openInspector } from "./editor-controls";
 import { expect, test, type Page } from "@playwright/test";
 import counts from "../../src/fixtures/scene-counts.json";
 import { variant } from "../../src/fixtures/scenes/masseria";
@@ -238,6 +238,19 @@ test("Product continuity: project context stays isolated during navigation and r
     "Saved in this browser",
   );
 
+  await page
+    .getByRole("navigation", { name: "Global navigation" })
+    .getByRole("link", { name: "Workspace", exact: true })
+    .click();
+  // The whole brief card opens the brief: click its description, outside the title link.
+  await clickCard(
+    page,
+    page.getByText("Define your idea, materials and constraints.", { exact: true }),
+    page.getByRole("link", { name: "Edit project brief", exact: true }),
+  );
+  await expect(page.getByRole("textbox", { name: "Subject or intent" })).toHaveValue(
+    "My own free-form idea",
+  );
   await page
     .getByRole("navigation", { name: "Global navigation" })
     .getByRole("link", { name: "Workspace", exact: true })

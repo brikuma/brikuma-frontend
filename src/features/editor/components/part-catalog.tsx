@@ -260,29 +260,39 @@ export function PartCatalog({
       </div>
       <div className="grid grid-cols-2 gap-1.5">
         {filtered.map(({ part, connectable }) => (
+          // The Add button's ::after is positioned against this item rather than the card,
+          // so it covers the card's border and is not cut by the card's overflow clip.
           <div key={part.id} className="relative min-w-0">
-            <button
-              type="button"
-              onClick={() => onAdd(part.id, color)}
-              className="part-catalog-card group h-full w-full"
-              aria-label={`Add ${part.name}`}
-              aria-pressed={selectedPartId === part.id}
+            <div
+              className="part-catalog-card group flex h-full flex-col justify-center"
+              data-selected={selectedPartId === part.id}
             >
-              <span className="relative mb-2 flex h-[76px] items-center justify-center rounded-sm bg-background">
-                <PartPreview part={part} color={selectedColor.hex} />
-                <span className="absolute bottom-1 right-1 flex size-5 items-center justify-center rounded-sm bg-surface/90 text-muted-foreground group-hover:text-primary">
-                  <Plus size={12} />
+              {/* Keeps the content vertically centered when the grid row stretches the card. */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => onAdd(part.id, color)}
+                  className="card-target block w-full text-left after:rounded-md"
+                  aria-label={`Add ${part.name}`}
+                  aria-pressed={selectedPartId === part.id}
+                >
+                  <span className="relative mb-2 flex h-[76px] items-center justify-center rounded-sm bg-background">
+                    <PartPreview part={part} color={selectedColor.hex} />
+                    <span className="absolute bottom-1 right-1 flex size-5 items-center justify-center rounded-sm bg-surface/90 text-muted-foreground group-hover:text-primary">
+                      <Plus size={12} />
+                    </span>
+                  </span>
+                  <span className="block text-xs font-medium leading-snug">{part.name}</span>
+                </button>
+                <span className="mt-1 block text-xs tabular-nums text-muted-foreground">
+                  {formatCentimeters(part.width)} × {formatCentimeters(part.depth)} ×{" "}
+                  {formatCentimeters(part.height)} cm
                 </span>
-              </span>
-              <span className="block text-xs font-medium leading-snug">{part.name}</span>
-              <span className="mt-1 block text-xs tabular-nums text-muted-foreground">
-                {formatCentimeters(part.width)} × {formatCentimeters(part.depth)} ×{" "}
-                {formatCentimeters(part.height)} cm
-              </span>
-              <span className="mt-1.5 inline-flex rounded-sm bg-surface-muted px-1.5 py-0.5 text-xs text-muted-foreground">
-                {connectable ? "Connect supported" : "Visual detail"}
-              </span>
-            </button>
+                <span className="mt-1.5 inline-flex rounded-sm bg-surface-muted px-1.5 py-0.5 text-xs text-muted-foreground">
+                  {connectable ? "Connect supported" : "Visual detail"}
+                </span>
+              </div>
+            </div>
             <button
               type="button"
               className="absolute right-1 top-1 flex size-10 items-center justify-center rounded-md border border-control-border bg-surface text-muted-foreground hover:text-primary aria-pressed:border-primary aria-pressed:text-primary"

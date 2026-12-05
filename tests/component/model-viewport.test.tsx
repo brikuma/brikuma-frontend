@@ -261,7 +261,7 @@ describe("Specialist camera and rotation controls", () => {
       const user = userEvent.setup();
       render(<ModelViewport {...selectedViewportProps()} onRotate={vi.fn(() => true)} />);
       await user.click(screen.getByRole("button", { name: "Activate interactive 3D" }));
-      const orbit = screen.getByRole("button", { name: "Navigate camera" });
+      const orbit = screen.getByRole("button", { name: "Orbit camera" });
       await user.click(orbit);
       expect(orbit).toHaveAttribute("aria-pressed", "true");
       expect(screen.getByRole("button", { name: "Select tool" })).toHaveAttribute(
@@ -288,15 +288,15 @@ describe("Specialist camera and rotation controls", () => {
       render(<ModelViewport {...selectedViewportProps()} />);
       await user.click(screen.getByRole("button", { name: "Activate interactive 3D" }));
       expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("false");
-      await user.click(screen.getByRole("button", { name: "Navigate camera" }));
+      await user.click(screen.getByRole("button", { name: "Orbit camera" }));
       expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("true");
-      expect(screen.getByRole("button", { name: "Navigate camera" })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: "Orbit camera" })).toHaveAttribute(
         "aria-pressed",
         "true",
       );
       openViewTools();
       expect(screen.queryByRole("combobox", { name: "Camera controls" })).not.toBeInTheDocument();
-      await user.click(screen.getByRole("button", { name: "Navigate camera" }));
+      await user.click(screen.getByRole("button", { name: "Orbit camera" }));
       expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("false");
       expect(screen.getByRole("button", { name: "Select tool" })).toHaveAttribute(
         "aria-pressed",
@@ -310,7 +310,7 @@ describe("Specialist camera and rotation controls", () => {
     const props = selectedViewportProps();
     const { rerender } = render(<ModelViewport {...props} />);
     await user.click(screen.getByRole("button", { name: "Activate interactive 3D" }));
-    await user.click(screen.getByRole("button", { name: "Navigate camera" }));
+    await user.click(screen.getByRole("button", { name: "Orbit camera" }));
     expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("true");
     rerender(
       <ModelViewport
@@ -324,7 +324,7 @@ describe("Specialist camera and rotation controls", () => {
       />,
     );
     expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("false");
-    expect(screen.getByRole("button", { name: "Navigate camera" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Orbit camera" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
@@ -336,15 +336,15 @@ describe("Specialist camera and rotation controls", () => {
     const { rerender } = render(<ModelViewport {...props} />);
     await user.click(screen.getByRole("button", { name: "Activate interactive 3D" }));
     for (const key of ["v", "g", "r"]) {
-      await user.click(screen.getByRole("button", { name: "Navigate camera" }));
+      await user.click(screen.getByRole("button", { name: "Orbit camera" }));
       fireEvent.keyDown(screen.getByTestId("model-viewport"), { key });
       expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("false");
-      expect(screen.getByRole("button", { name: "Navigate camera" })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: "Orbit camera" })).toHaveAttribute(
         "aria-pressed",
         "false",
       );
     }
-    await user.click(screen.getByRole("button", { name: "Navigate camera" }));
+    await user.click(screen.getByRole("button", { name: "Orbit camera" }));
     rerender(<ModelViewport {...props} toolRequest={{ serial: 1, tool: "move" }} />);
     expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("false");
     expect(screen.getByRole("button", { name: "Move tool" })).toHaveAttribute(
@@ -852,7 +852,7 @@ describe("Selected brick inspection", () => {
       openViewTools();
       await user.click(screen.getByRole("button", { name: "Inspect selected brick" }));
       expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("true");
-      expect(screen.getByRole("button", { name: "Navigate camera" })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: "Orbit camera" })).toHaveAttribute(
         "aria-pressed",
         "true",
       );
@@ -974,15 +974,15 @@ describe("Authored assembly presentation", () => {
     const lock = vi.fn();
     render(<ModelViewport {...props} onEditingLockChange={lock} />);
     await user.click(screen.getByRole("button", { name: "Activate interactive 3D" }));
-    await user.click(screen.getByRole("button", { name: "Navigate camera" }));
-    await user.click(screen.getByRole("button", { name: "Fit selection" }));
-    await user.click(screen.getByRole("button", { name: "Exploded view" }));
+    await user.click(screen.getByRole("button", { name: "Orbit camera" }));
+    await user.click(screen.getByRole("button", { name: "Focus selection" }));
+    await user.click(screen.getByRole("button", { name: "Disassemble model" }));
     expect(screen.getByTestId("scene-primary-orbit")).toHaveTextContent("false");
     expect(screen.getByTestId("scene-fit-target")).toHaveTextContent("Visible model");
     expect(screen.getByTestId("scene-layer")).toHaveTextContent("layer-3");
     expect(screen.getByRole("combobox", { name: "Current layer" })).toHaveValue("2");
     expect(screen.getByRole("button", { name: "Previous layer" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Fit selection" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Focus selection" })).toBeDisabled();
     expect(screen.queryByRole("slider", { name: "Assembly separation" })).not.toBeInTheDocument();
     expect(lock).toHaveBeenLastCalledWith(true);
     expect(screen.getByRole("button", { name: "Move tool" })).toBeDisabled();
@@ -992,7 +992,7 @@ describe("Authored assembly presentation", () => {
     await user.selectOptions(screen.getByRole("combobox", { name: "Current layer" }), "0");
     expect(screen.getByTestId("scene-layer")).toHaveTextContent("layer-1");
     expect(screen.getByRole("button", { name: "Next layer" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Fit selection" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Focus selection" })).toBeEnabled();
     await user.click(screen.getByRole("button", { name: "Previous layer" }));
     expect(screen.getByTestId("scene-layer")).toHaveTextContent("layer-2");
     await user.click(screen.getByRole("button", { name: "Show all layers" }));
@@ -1011,7 +1011,7 @@ describe("Authored assembly presentation", () => {
     expect(lock).toHaveBeenLastCalledWith(false);
     expect(screen.getByRole("button", { name: "Move tool" })).toBeEnabled();
     expect(screen.getByTestId("scene-assembly")).toHaveTextContent("Assembled");
-    await user.click(screen.getByRole("button", { name: "Exploded view" }));
+    await user.click(screen.getByRole("button", { name: "Disassemble model" }));
     expect(screen.getByTestId("scene-layer")).toHaveTextContent("layer-3");
     expect(props.model).toEqual(before);
     expect(props.onMove).not.toHaveBeenCalled();
@@ -1047,8 +1047,11 @@ describe("Authored assembly presentation", () => {
       };
       const before = structuredClone(props.model);
       render(<ModelViewport {...props} />);
-      const toggle = screen.getByRole("button", { name: "Exploded view" });
+      const toggle = screen.getByRole("button", { name: "Disassemble model" });
       await user.click(toggle);
+      // The name follows the visible Disassemble/Assemble word, so the button is not a toggle.
+      expect(toggle).toHaveAccessibleName("Assemble model");
+      expect(toggle).not.toHaveAttribute("aria-pressed");
       expect(screen.getByTestId("scene-assembly")).toHaveTextContent("layers 1");
       expect(screen.getByRole("combobox", { name: "Disassembly method" })).toHaveValue("layers");
       expect(screen.getByLabelText("Assembly separation controls")).toHaveTextContent(
@@ -1061,7 +1064,7 @@ describe("Authored assembly presentation", () => {
       );
       expect(screen.getByTestId("scene-assembly")).toHaveTextContent(`${method} 1`);
       await user.click(toggle);
-      expect(toggle).toHaveAttribute("aria-pressed", "false");
+      expect(toggle).toHaveAccessibleName("Disassemble model");
       expect(screen.getByTestId("scene-assembly")).toHaveTextContent("Assembled");
       expect(screen.getByRole("button", { name: "Move tool" })).toBeEnabled();
       expect(
@@ -1077,7 +1080,7 @@ describe("Authored assembly presentation", () => {
     const props = selectedViewportProps();
     const before = structuredClone(props.model);
     render(<ModelViewport {...props} />);
-    await user.click(screen.getByRole("button", { name: "Exploded view" }));
+    await user.click(screen.getByRole("button", { name: "Disassemble model" }));
     expect(
       screen.getByText(/This model has one layer\. Add another layer to separate it/),
     ).toBeVisible();
@@ -1101,7 +1104,7 @@ describe("Authored assembly presentation", () => {
     };
     const before = structuredClone(props.model);
     render(<ModelViewport {...props} />);
-    await user.click(screen.getByRole("button", { name: "Exploded view" }));
+    await user.click(screen.getByRole("button", { name: "Disassemble model" }));
     expect(screen.getByRole("combobox", { name: "Disassembly method" })).toHaveValue("layers");
     expect(screen.getByTestId("scene-assembly")).toHaveTextContent("layers 1");
     await user.click(screen.getByRole("button", { name: "Reassemble" }));

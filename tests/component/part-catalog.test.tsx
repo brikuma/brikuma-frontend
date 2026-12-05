@@ -11,6 +11,9 @@ import { partDefinitions } from "../../src/fixtures/catalog";
 
 afterEach(cleanup);
 const addButtons = () => screen.queryAllByRole("button", { name: /^Add / });
+// The card around a part's Add button, which shows the part's dimensions and capability.
+const cardOf = (name: string) =>
+  screen.getByRole("button", { name: `Add ${name}` }).closest(".part-catalog-card");
 
 describe("Editor part discovery", () => {
   it("finds original IDs and dimensions without exposing technical IDs on every card", async () => {
@@ -19,9 +22,7 @@ describe("Editor part discovery", () => {
     const search = screen.getByRole("textbox", { name: "Search part catalog" });
     await user.type(search, "  DEMO-BRICK-2X4  ");
     expect(addButtons()).toHaveLength(1);
-    expect(screen.getByRole("button", { name: "Add Brick 2 × 4" })).toHaveTextContent(
-      "3.2 × 1.6 × 0.96 cm",
-    );
+    expect(cardOf("Brick 2 × 4")).toHaveTextContent("3.2 × 1.6 × 0.96 cm");
     expect(screen.queryByText("ID: demo-brick-2x4")).not.toBeInTheDocument();
     await user.clear(search);
     await user.type(search, " smooth 2 x 4 ");
@@ -95,8 +96,13 @@ describe("Editor part discovery", () => {
     render(<PartCatalog onAdd={onAdd} onFavoriteChange={onFavoriteChange} />);
     const favorite = screen.getByRole("button", { name: "Favorite Brick 2 × 4" });
     const add = screen.getByRole("button", { name: "Add Brick 2 × 4" });
+    const card = add.closest(".part-catalog-card");
     expect(add.contains(favorite)).toBe(false);
-    expect(favorite.parentElement).toBe(add.parentElement);
+    expect(card?.contains(favorite)).toBe(false);
+    expect(favorite.parentElement).toBe(card?.parentElement);
+    // Add holds only the part name, which its accessible name contains; the card shows the rest.
+    expect(add).toHaveTextContent(/^Brick 2 × 4$/);
+    expect(card).toHaveTextContent("3.2 × 1.6 × 0.96 cm");
     favorite.focus();
     await user.keyboard("{Enter}");
     expect(favorite).toHaveAttribute("aria-pressed", "true");
@@ -200,12 +206,8 @@ describe("Editor part discovery", () => {
   it("filters out visual-only details while retaining supported receiving parts", async () => {
     const user = userEvent.setup();
     render(<PartCatalog onAdd={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Add Tower door leaf" })).toHaveTextContent(
-      "Visual detail",
-    );
-    expect(screen.getByRole("button", { name: "Add Stone gate surround" })).toHaveTextContent(
-      "Visual detail",
-    );
+    expect(cardOf("Tower door leaf")).toHaveTextContent("Visual detail");
+    expect(cardOf("Stone gate surround")).toHaveTextContent("Visual detail");
     if (!screen.getByText("More filters").closest("details")?.open)
       await user.click(screen.getByText("More filters"));
     await user.click(screen.getByRole("checkbox", { name: "Connectable parts only" }));
@@ -216,8 +218,6 @@ describe("Editor part discovery", () => {
     expect(screen.getByRole("button", { name: "Add Brick 2 × 4" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Add Smooth tile 2 × 2" })).toBeVisible();
     await user.type(screen.getByRole("textbox", { name: "Search part catalog" }), "door");
-    expect(screen.getByRole("button", { name: "Add Door with frame 1 × 2 × 4" })).toHaveTextContent(
-      "1.6 × 0.8 × 3.84 cm",
-    );
+    expect(cardOf("Door with frame 1 × 2 × 4")).toHaveTextContent("1.6 × 0.8 × 3.84 cm");
   });
 });

@@ -1,4 +1,18 @@
-import type { Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
+
+// Clicks the middle of `target`, a part of a card or row outside its link or button
+// `control`, with the pointer. The control's ::after covers the card, so the click reaches
+// the control, while locator.click() on the target would refuse: the overlay is on top.
+export async function clickCard(page: Page, target: Locator, control: Locator) {
+  await target.scrollIntoViewIfNeeded();
+  const box = (await target.boundingBox())!;
+  const own = (await control.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const inside = x >= own.x && x <= own.x + own.width && y >= own.y && y <= own.y + own.height;
+  expect(inside, "The click lands outside the link or button").toBe(false);
+  await page.mouse.click(x, y);
+}
 
 export async function openDetails(page: Page, title: string) {
   const summary = page.locator("summary").filter({ hasText: new RegExp(`^${title}$`) });

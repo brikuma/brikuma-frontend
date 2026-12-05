@@ -64,12 +64,7 @@ export function Workspace() {
       </div>
 
       <section aria-label="Start a model" className="mb-9 grid gap-3 sm:grid-cols-2">
-        <Link
-          href={blankHref}
-          prefetch={false}
-          aria-label={blankAction}
-          className="group flex min-w-0 items-center gap-4 rounded-lg border border-primary/20 bg-surface p-5 transition-colors hover:border-primary/50 hover:bg-primary-muted/30"
-        >
+        <div className="group relative flex min-w-0 items-center gap-4 rounded-lg border border-primary/20 bg-surface p-5 transition-colors hover:border-primary/50 hover:bg-primary-muted/30">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
             {blank ? (
               <ArrowRight size={23} strokeWidth={1.75} />
@@ -78,7 +73,13 @@ export function Workspace() {
             )}
           </span>
           <div className="min-w-0">
-            <h2 className="text-base">{blankAction}</h2>
+            <Link
+              href={blankHref}
+              prefetch={false}
+              className="card-target block after:-inset-px after:rounded-lg"
+            >
+              <h2 className="text-base">{blankAction}</h2>
+            </Link>
             <p className="mt-1 text-xs text-muted-foreground">
               {blank
                 ? "Pick up where you left off in this browser."
@@ -86,23 +87,26 @@ export function Workspace() {
             </p>
           </div>
           <ArrowUpRight size={18} className="ml-auto shrink-0 text-primary" />
-        </Link>
-        <Link
-          href={blank ? "/new/?project=blank" : "/new/"}
-          aria-label={blank ? "Edit project brief" : "New project"}
-          className="group flex min-w-0 items-center gap-4 rounded-lg border bg-surface p-5 transition-colors hover:border-control-border hover:bg-background"
-        >
+        </div>
+        <div className="group relative flex min-w-0 items-center gap-4 rounded-lg border bg-surface p-5 transition-colors hover:border-control-border hover:bg-background">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-surface-muted text-foreground">
             <SlidersHorizontal size={22} strokeWidth={1.75} />
           </span>
           <div className="min-w-0">
-            <h2 className="text-base">{blank ? "Edit project brief" : "Create a project brief"}</h2>
+            <Link
+              href={blank ? "/new/?project=blank" : "/new/"}
+              className="card-target block after:-inset-px after:rounded-lg"
+            >
+              <h2 className="text-base">
+                {blank ? "Edit project brief" : "Create a project brief"}
+              </h2>
+            </Link>
             <p className="mt-1 text-xs text-muted-foreground">
               Define your idea, materials and constraints.
             </p>
           </div>
           <ArrowUpRight size={18} className="ml-auto shrink-0 text-muted-foreground" />
-        </Link>
+        </div>
       </section>
 
       <section aria-labelledby="projects-heading">
@@ -150,18 +154,22 @@ export function Workspace() {
             </p>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {filteredActive.map((project) => (
-                <Link
+                <div
                   key={project.id}
-                  href={`/${project.session ? "editor" : "new"}/?project=${project.id}`}
-                  prefetch={false}
-                  aria-label={`${project.session ? "Resume" : "Continue brief for"} ${project.title}`}
-                  className="group min-w-0 rounded-lg border border-primary/25 bg-surface p-4 transition-colors hover:border-primary"
+                  className="group relative min-w-0 rounded-lg border border-primary/25 bg-surface p-4 transition-colors hover:border-primary"
                 >
                   <div className="mb-3 flex items-center justify-between gap-2 text-xs text-muted-foreground">
                     <span>{project.category} · Local project</span>
                     <ArrowUpRight size={16} className="shrink-0 text-primary" />
                   </div>
-                  <h4 className="break-words text-sm">{project.title}</h4>
+                  <Link
+                    href={`/${project.session ? "editor" : "new"}/?project=${project.id}`}
+                    prefetch={false}
+                    aria-label={`${project.session ? "Resume" : "Continue brief for"} ${project.title}`}
+                    className="card-target block after:-inset-px after:rounded-lg"
+                  >
+                    <h4 className="break-words text-sm">{project.title}</h4>
+                  </Link>
                   {project.context?.subject && (
                     <p className="mt-2 line-clamp-2 break-words text-xs text-muted-foreground">
                       {project.context.subject}
@@ -184,7 +192,7 @@ export function Workspace() {
                       <span>{project.context?.referenceCount} reference files</span>
                     )}
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           </section>
@@ -192,16 +200,10 @@ export function Workspace() {
         {filtered.length > 0 && <h3 className="mb-4 text-base">Sample projects</h3>}
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project) => (
-            <article
-              key={project.id}
-              className="group min-w-0 overflow-hidden rounded-lg border bg-surface transition-colors hover:border-control-border"
-            >
-              <Link
-                href={`/editor/?project=${project.id}`}
-                prefetch={false}
-                className="block h-full"
-                aria-label={`Open ${project.title}`}
-              >
+            // The card clips its overflow, so the link's ::after is positioned against this
+            // wrapper instead, and covers the card's border too.
+            <div key={project.id} className="relative min-w-0">
+              <article className="group h-full min-w-0 overflow-hidden rounded-lg border bg-surface transition-colors hover:border-control-border">
                 <div className="relative aspect-[4/3] overflow-hidden border-b bg-background">
                   <ModelPoster
                     id={project.id}
@@ -217,7 +219,14 @@ export function Workspace() {
                   </span>
                 </div>
                 <div className="p-4">
-                  <h4 className="text-sm">{project.title}</h4>
+                  <Link
+                    href={`/editor/?project=${project.id}`}
+                    prefetch={false}
+                    aria-label={`Open ${project.title}`}
+                    className="card-target block after:rounded-lg"
+                  >
+                    <h4 className="text-sm">{project.title}</h4>
+                  </Link>
                   <p className="mt-1 text-xs text-muted-foreground">{project.approach}</p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1.5 tabular-nums">
@@ -226,8 +235,8 @@ export function Workspace() {
                     <span>Sample · {project.baselineRevision}</span>
                   </div>
                 </div>
-              </Link>
-            </article>
+              </article>
+            </div>
           ))}
         </div>
         {filtered.length === 0 && filteredActive.length === 0 && (

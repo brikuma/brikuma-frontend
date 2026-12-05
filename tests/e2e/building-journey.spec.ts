@@ -214,7 +214,7 @@ test("A courtyard can be built in sections, edited and used to generate current 
   await expect(page.locator(".workbench-shell")).toHaveAttribute("data-count", "368");
   await page.getByRole("button", { name: "Redo local edit", exact: true }).click();
   const revision = await page.locator(".workbench-shell").getAttribute("data-revision");
-  await page.getByRole("button", { name: "Exploded view", exact: true }).click();
+  await page.getByRole("button", { name: "Disassemble model", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Disassembly method" })).toHaveValue("layers");
   await expect(page.getByRole("combobox", { name: "Current layer" })).toBeVisible();
   await expect(page.getByLabel("Assembly separation controls")).toContainText(

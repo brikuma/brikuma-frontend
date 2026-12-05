@@ -87,19 +87,21 @@ export function Structure({
                     <ChevronRight size={13} className={isOpen ? "rotate-90" : ""} />
                   </button>
                   <Layers3 size={14} className="shrink-0 text-muted-foreground" />
-                  <button
-                    className="flex min-h-9 min-w-0 flex-1 items-center px-1.5 text-left text-xs font-medium"
-                    disabled={!onSelectGroup && !parts.length}
-                    onClick={() =>
-                      onSelectGroup ? onSelectGroup(group.id) : onSelect(parts[0].id)
-                    }
-                    aria-label={`Select ${group.name}`}
-                  >
-                    <span className="min-w-0 truncate">{group.name}</span>
+                  <div className="relative flex min-h-9 min-w-0 flex-1 items-center px-1.5 text-xs font-medium">
+                    <button
+                      className="card-target min-w-0 truncate text-left after:rounded-sm"
+                      disabled={!onSelectGroup && !parts.length}
+                      onClick={() =>
+                        onSelectGroup ? onSelectGroup(group.id) : onSelect(parts[0].id)
+                      }
+                      aria-label={`Select ${group.name}`}
+                    >
+                      {group.name}
+                    </button>
                     <span className="ml-1.5 shrink-0 font-normal text-muted-foreground">
                       {getGroupInstanceIds(model, group.id).length}
                     </span>
-                  </button>
+                  </div>
                   <button
                     className="flex size-8 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-surface-muted"
                     disabled={readOnly}
