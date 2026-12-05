@@ -2,7 +2,7 @@
 
 Owner: frontend. Specialist pass: 1.0.0, 2026-09-24. Evidence status and recorded browser results belong to [evidence](EVIDENCE.md); pure contracts below are covered by [rendering tests](../../tests/unit/editor-rendering.test.ts). No manufacturer geometry or physical validation is implied.
 
-The existing [client viewport](../../src/features/editor/components/model-viewport.tsx) lazily imports one [Fiber scene](../../src/features/editor/scene/model-scene.tsx), using `ssr: false` inside a Client Component. Three 0.186.0 requires WebGL 2. A renderer failure retains the canonical model and HTML tools; Retry remounts the renderer and regenerates owned GPU resources. Static previews are restricted to known authorized sample IDs. Stress and arbitrary imported models explicitly have no static poster.
+The existing [client viewport](../../src/features/editor/components/model-viewport.tsx) lazily imports one [Fiber scene](../../src/features/editor/scene/model-scene.tsx), using `ssr: false` inside a Client Component. Three 0.187.0 requires WebGL 2. A renderer failure retains the canonical model and HTML tools; Retry remounts the renderer and regenerates owned GPU resources. Static previews are restricted to known authorized sample IDs. Stress and arbitrary imported models explicitly have no static poster.
 
 ## Coordinates and geometry
 
