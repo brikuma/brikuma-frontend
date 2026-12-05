@@ -25,6 +25,9 @@
     },
     "3c9dcea58b4b91ed531b38a1b0fdcf50d014d6ca": {
       "private-email": "Exact reviewed third-party notice inventory for vite 8.4.0 and next 16.4.6. The email set is unchanged; only the version and integrity lines of next, @next/env and source-map-js change."
+    },
+    "00f9e9532dc959430499d1a5e4cb1089ea558fe0": {
+      "private-email": "Exact reviewed third-party notice inventory for three and @types/three 0.187.0 and @types/react 19.3.3. The email set is unchanged; only the version and integrity lines of the three packages change."
     }
   }
 }
