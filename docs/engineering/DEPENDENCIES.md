@@ -156,3 +156,11 @@ Update vite to 8.4.0, the version of Dependabot's #31, and next to 16.4.6, the v
 Regenerate the third-party inventory. Only the version and integrity lines of next, @next/env and source-map-js change. The set of email addresses is unchanged. The audit of the previous lockfile was clean, so the exact blob is approved in a separate pull request, #35, which merges before this update. On this date `npm audit --omit=dev` and the full `npm audit` of the new lockfile returned zero vulnerabilities.
 
 Sources: [Vite 8.4.0 metadata](https://registry.npmjs.org/vite/8.4.0), [Next.js 16.4.6 metadata](https://registry.npmjs.org/next/16.4.6), [napi-windows-process-start-time 0.1.0 metadata](https://registry.npmjs.org/napi-windows-process-start-time/0.1.0).
+
+## Security update of minimatch (2026-12-05)
+
+GitHub published [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) on 2026-12-04, a low-severity advisory for minimatch 11.0.6 to 11.0.9, patched in 11.0.10. The lockfile had minimatch 11.0.9 twice, both development-only: under `@typescript-eslint/typescript-estree` 8.74.0, which requires `^11.0.1`, and under glob 14.0.6, which requires `^11.0.5`. From that day the full `npm audit` in `deps:audit` failed on it in CI, first on #37; `npm audit --omit=dev` stayed clean. `npm audit fix --package-lock-only`, without `--force`, moves both to 11.0.10, published on 2026-11-30, within those ranges. Only the version, resolved and integrity lines of the two entries change, so minimatch keeps its license, BlueOak-1.0.0, and its Node range, `20 || >=22`. The root minimatch 3.1.5 is not affected. No direct dependency and no ESLint package changes, so the ESLint exception above is unaffected.
+
+The production tree is unchanged, so the third-party inventory stays as it is and `licenses:check` passes. On this date `npm audit --omit=dev` and the full `npm audit` of the new lockfile returned zero vulnerabilities.
+
+Sources: [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w), [minimatch 11.0.10 metadata](https://registry.npmjs.org/minimatch/11.0.10).
