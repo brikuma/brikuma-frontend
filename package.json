@@ -48,7 +48,7 @@
     "three": "0.186.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.13.0",
+    "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.2.3",
     "@playwright/test": "1.63.0",
