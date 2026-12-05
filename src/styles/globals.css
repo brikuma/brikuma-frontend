@@ -128,8 +128,27 @@
   .part-catalog-card {
     @apply min-w-0 overflow-hidden rounded-md border border-transparent p-1.5 text-left transition-colors hover:border-border hover:bg-background;
   }
-  .part-catalog-card[aria-pressed="true"] {
+  .part-catalog-card[data-selected="true"] {
     @apply border-primary/45 bg-primary-muted/60;
+  }
+  /* The link or button that makes a whole card, or a structure row's name and count, one
+     pointer target. It wraps only the title or name (and a catalog card's preview), so the
+     rest stays out of its accessible name (WCAG 2.5.3), and its ::after covers the card,
+     border included: catalog and sample cards clip their overflow, so the ::after is
+     positioned against a wrapper around the card; other cards use after:-inset-px over their
+     1px border. Later positioned controls, such as the favorite star, paint above it. The
+     focus ring is drawn on the ::after, at the card's edge, where no clip can cut it. */
+  .card-target::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .card-target:focus-visible {
+    outline: none;
+  }
+  .card-target:focus-visible::after {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
   }
   .viewport-grid {
     background-image: radial-gradient(var(--border) 0.8px, transparent 0.8px);

@@ -8,7 +8,7 @@ Status: Specified
 
 Baseline: execution brief 1.1.0 / consolidated product v0.0.3, 2026-09-24.
 
-Target WCAG 2.2 AA for implemented behavior; automated checks are not certification. Use semantic landmarks/headings, explicit labels, visible focus, Escape/focus restoration in dialogs, reduced motion, forced-color awareness and restrained live announcements. Body contrast target is 4.5:1, applicable large text and required non-text boundaries 3:1. Prefer 44×44px important touch actions; WCAG AA minimum target-size criterion is 24×24px with exceptions.
+Target WCAG 2.2 AA for implemented behavior; automated checks are not certification. Use semantic landmarks/headings, explicit labels, visible focus, Escape/focus restoration in dialogs, reduced motion, forced-color awareness and restrained live announcements. A control's accessible name contains its visible text (WCAG 2.5.3, Label in Name). Where a whole card, or a structure row's name and count, is one pointer target, its link or button wraps only the title or name (and, in the catalog, the part preview), and the control's `::after` covers the rest, so descriptions, dimensions and counts stay outside the name. Body contrast target is 4.5:1, applicable large text and required non-text boundaries 3:1. Prefer 44×44px important touch actions; WCAG AA minimum target-size criterion is 24×24px with exceptions.
 
 | Width (CSS px) | Composition                                                                             |
 | -------------- | --------------------------------------------------------------------------------------- |

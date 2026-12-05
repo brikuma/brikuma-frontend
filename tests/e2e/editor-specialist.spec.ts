@@ -138,7 +138,13 @@ test("EDT-009,026,040: hidden obstacle diagnostics and focus preserve physical m
   await page.getByRole("button", { name: "Checks", exact: true }).click();
   await page.getByRole("button", { name: "Run supported checks" }).click();
   await page.screenshot({ path: "artifacts/editor/occupied-conflict.png" });
-  await page.getByRole("button", { name: /Reveal lab-obstacle \/ lab-conflict/ }).click();
+  await page
+    .getByRole("button", {
+      // The hidden colon and comma are positioned out of flow, so the browser puts a space before each.
+      name: "Inspect occupied-volume conflict : Brick 2 × 2 · lab-obstacle , Brick 2 × 2 · lab-conflict",
+      exact: true,
+    })
+    .click();
   await expect(page.getByText("Focus lens · 2 pieces")).toBeVisible();
   await page.screenshot({ path: "artifacts/editor/interior-focus.png" });
   expect(await revision(page)).toBe(before);
@@ -216,7 +222,7 @@ test("EDT-023,041,042,045: protected facade, atomic roof experiment and stale pl
   await page.getByRole("button", { name: "Return to assembled Build", exact: true }).click();
   await expect(page.getByRole("button", { name: "Open step preview", exact: true })).toBeVisible();
   await expand(page, "View tools");
-  await page.getByRole("button", { name: "Exploded view", exact: true }).click();
+  await page.getByRole("button", { name: "Disassemble model", exact: true }).click();
   await page.screenshot({ path: "artifacts/editor/exploded.png" });
   expect(await revision(page)).toBe(before);
   await expect(page.getByRole("button", { name: "Apply rigid translation" })).toBeDisabled();
@@ -368,7 +374,7 @@ test("EDT-014,015,020,031: real openings, overlay isolation and context recovery
   await page.getByRole("button", { name: "Free position", exact: true }).click();
   await page.getByRole("button", { name: "Place brick", exact: true }).click();
   await page.getByRole("combobox", { name: "Camera view", exact: true }).selectOption("front");
-  await page.getByRole("button", { name: "Fit selection", exact: true }).click();
+  await page.getByRole("button", { name: "Focus selection", exact: true }).click();
   const box = (await page.locator("canvas").boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page.getByRole("combobox", { name: "Choose a logical part" })).toHaveValue("");

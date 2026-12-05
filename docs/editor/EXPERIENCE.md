@@ -8,7 +8,7 @@ The shared application header remains in place. The editor's document strip show
 
 Build permits supported canonical commands. Inspect and Present permit selection, camera and presentation changes. The workbench rejects edits and history navigation outside assembled Build, including while section, step, exploded, single-part inspection or export views lock editing. Experiment acceptance rechecks this assembled state, the exact base model and protected scope. Selection and model values persist when switching task modes. Camera poses are remembered per mode during the mounted session; first entry inherits the current view. Camera continuity across projection changes or unusual mode sequences remains a browser acceptance concern, not an assertion based solely on source.
 
-The initial camera uses an orthographic isometric view. Explicit controls provide all six axis views, isometric/home, perspective/orthographic, fit model, fit selection, zoom, orbit-left/right and pan in four directions. Fit excludes the floor and uses part bounds. A camera direction parallel to the active editing plane is disabled during manipulation; an isometric view supplies a usable placement ray. No automatic turntable runs.
+The initial camera uses an orthographic isometric view. Explicit controls provide all six axis views, isometric/home, perspective/orthographic, fit model, focus selection, zoom, orbit-left/right and pan in four directions. Fit excludes the floor and uses part bounds. A camera direction parallel to the active editing plane is disabled during manipulation; an isometric view supplies a usable placement ray. No automatic turntable runs.
 
 ## Catalog and selection contexts
 
@@ -53,7 +53,7 @@ Undo and Redo clear prior placement or duplication notices before announcing the
 | Mod+A                               | Select presented parts within the active group scope; single-brick/exploded, section and proposal views request return to the assembled model.                      |
 | P                                   | Open the parts panel in Build.                                                                                                                                      |
 | H / Shift H                         | Hide selection / show user-hidden parts; presentation-only in every task mode.                                                                                      |
-| F in the viewport                   | Fit selected parts, or fit the visible model when none is selected.                                                                                                 |
+| F in the viewport                   | Focus selected parts, or fit the visible model when none is selected.                                                                                               |
 | Arrow keys in editor workspace      | Nudge a pending placement by one stud horizontally, or start that preview for one selected piece. Multi-selection/group drafts use 0.5 stud, or one with Shift.     |
 | Enter in editor workspace           | Apply the current repositioning preview when valid. Text fields and native controls keep their own input behavior.                                                  |
 | Page Up / Page Down                 | Translate the selection vertically by 0.4 stud as a free draft when no placement preview is active.                                                                 |

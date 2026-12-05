@@ -99,7 +99,11 @@ describe("FE-006: semantic structure and protection controls", () => {
         onProtection={protection}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Select Roof" }));
+    const roof = screen.getByRole("button", { name: "Select Roof" });
+    // Label in Name: the button holds the group's name only; its piece count sits beside it.
+    expect(roof).toHaveTextContent(/^Roof$/);
+    expect(roof.parentElement).toHaveTextContent(/^Roof\d+$/);
+    await user.click(roof);
     expect(select).toHaveBeenCalledWith(
       fixture.model.instances.find((part) => part.groupId === "roof")?.id,
     );

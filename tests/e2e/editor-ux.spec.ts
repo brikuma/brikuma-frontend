@@ -1,4 +1,4 @@
-import { openDetails as expand, openInspector as inspector } from "./editor-controls";
+import { clickCard, openDetails as expand, openInspector as inspector } from "./editor-controls";
 import { expect, test, type Page } from "@playwright/test";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -323,7 +323,8 @@ test("UX-003: diagnostic reveal selects the actual conflict and retains hidden s
   const current = diagnostics.getByText(`Current · ${before}`, { exact: true });
   await expect(current).toBeVisible();
   const reveal = page.getByRole("button", {
-    name: "Reveal lab-obstacle / lab-conflict",
+    // The hidden colon and comma are positioned out of flow, so the browser puts a space before each.
+    name: "Inspect occupied-volume conflict : Brick 2 × 2 · lab-obstacle , Brick 2 × 2 · lab-conflict",
     exact: true,
   });
   await reveal.click();
@@ -469,15 +470,24 @@ test("UX-004: original-ID search, favorites and committed recents survive respon
   const query = " DEMO-BRICK-2X4 ";
   await search.fill(query);
   const add = page.getByRole("button", { name: "Add Brick 2 × 4", exact: true });
-  await expect(add).toContainText("3.2 × 1.6 × 0.96 cm");
+  const card = page.locator(".part-catalog-card").filter({ has: add });
+  await expect(card).toContainText("3.2 × 1.6 × 0.96 cm");
   await expect(page.getByText("ID: demo-brick-2x4", { exact: true })).toHaveCount(0);
   const favorite = page.getByRole("button", { name: "Favorite Brick 2 × 4", exact: true });
   await favorite.focus();
   await page.keyboard.press("Enter");
   await expect(favorite).toHaveAttribute("aria-pressed", "true");
+  // The star lies over the card's whole-card Add target; a pointer click toggles only the favorite.
+  await favorite.click();
+  await expect(favorite).toHaveAttribute("aria-pressed", "false");
+  await favorite.click();
+  await expect(favorite).toHaveAttribute("aria-pressed", "true");
+  await expect(add).toHaveAttribute("aria-pressed", "false");
   await expand(page, "More filters");
   await page.getByRole("button", { name: "Favorites", exact: true }).click();
-  await add.click();
+  // A click on the card's dimensions, outside the Add button, opens the same preview.
+  await clickCard(page, card.getByText("3.2 × 1.6 × 0.96 cm", { exact: true }), add);
+  await expect(add).toHaveAttribute("aria-pressed", "true");
   await page.locator("canvas").focus();
   await page.keyboard.press("Escape");
   await expand(page, "More filters");

@@ -1277,7 +1277,7 @@ function EditorWorkbench({ project }: { project: ReturnType<typeof useProject> }
               >
                 <ul className="space-y-2 text-sm">
                   <li>V / G / R: Select / Move / Rotate tools</li>
-                  <li>F: fit selection or visible model</li>
+                  <li>F: focus selection or fit visible model</li>
                   <li>Shift + click: toggle selection</li>
                   <li>Arrow keys: move selection 0.4 cm; Shift: 0.8 cm</li>
                   <li>Page Up / Down: move vertically 0.32 cm</li>

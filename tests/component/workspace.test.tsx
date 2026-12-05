@@ -150,6 +150,13 @@ describe("Workspace session discovery", () => {
     expect(screen.getByRole("link", { name: "Continue your model" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Edit project brief" })).toBeVisible();
     expect(screen.queryByRole("link", { name: "Start from scratch" })).not.toBeInTheDocument();
+    // A card's link holds only its title, which the link's name contains; the card shows the rest.
+    expect(
+      within(current).getByRole("link", { name: "Resume Untitled exploration" }),
+    ).toHaveTextContent(/^Untitled exploration$/);
+    expect(screen.getByRole("link", { name: "Open Field rover" })).toHaveTextContent(
+      /^Field rover$/,
+    );
 
     const search = screen.getByRole("textbox", { name: "Search projects" });
     await user.type(search, "  UNTITLED  ");
@@ -202,7 +209,7 @@ describe("Workspace session discovery", () => {
     await user.click(screen.getByRole("button", { name: "Show workspace" }));
     expect(screen.queryByRole("region", { name: "Continue working" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Start from scratch" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "New project" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Create a project brief" })).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "Show brief" }));
     await user.click(screen.getByRole("button", { name: "Add reference metadata" }));

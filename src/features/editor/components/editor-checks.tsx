@@ -1,4 +1,5 @@
 "use client";
+import { Fragment } from "react";
 import { diagnoseModel, type Model } from "@/core/model/public";
 import { partDefinitions } from "@/fixtures/catalog";
 import { Button } from "@/components/ui/button";
@@ -48,15 +49,18 @@ export function EditorChecks({
               <li key={conflict.ids.join("/")}>
                 <button
                   className="button min-h-11 w-full flex-col items-start whitespace-normal text-left text-xs"
-                  aria-label={`Reveal ${conflict.ids.join(" / ")}`}
                   disabled={stale}
                   onClick={() => onFocus(conflict.ids)}
                 >
                   <span className="font-medium">Inspect occupied-volume conflict</span>
-                  {conflict.ids.map((id) => (
-                    <span key={id} className="break-all">
-                      {describe(id)}
-                    </span>
+                  {conflict.ids.map((id, index) => (
+                    // The button is named by its text. Hidden punctuation separates the pieces
+                    // in that name without adding words to it; the space keeps its words apart,
+                    // and a flex container does not render it.
+                    <Fragment key={id}>
+                      <span className="sr-only">{index === 0 ? ":" : ","}</span>{" "}
+                      <span className="break-all">{describe(id)}</span>
+                    </Fragment>
                   ))}
                 </button>
               </li>
@@ -77,7 +81,7 @@ export function EditorChecks({
                   <li key={id}>
                     <button
                       className="button min-h-11 w-full whitespace-normal break-all text-left text-xs"
-                      aria-label={`Inspect unchecked ${id}`}
+                      aria-label={`Inspect unchecked ${describe(id)}`}
                       disabled={stale}
                       onClick={() => onFocus([id])}
                     >

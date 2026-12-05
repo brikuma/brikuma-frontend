@@ -123,7 +123,12 @@ describe("Editor command and inspector integration", () => {
     await screen.findByRole("button", { name: "Show hidden parts (1)" });
     await user.click(screen.getByRole("button", { name: "Checks" }));
     await user.click(screen.getByRole("button", { name: "Run supported checks" }));
-    await user.click(screen.getByRole("button", { name: /Reveal lab-obstacle \/ lab-conflict/ }));
+    await user.click(
+      screen.getByRole("button", {
+        // jsdom applies no CSS, so unlike a browser it puts no space before the hidden colon and comma.
+        name: "Inspect occupied-volume conflict: Brick 2 × 2 · lab-obstacle, Brick 2 × 2 · lab-conflict",
+      }),
+    );
     expect(screen.getByTestId("viewport-selection")).toHaveTextContent("lab-obstacle,lab-conflict");
     expect(screen.getByTestId("viewport-focus")).toHaveTextContent("1");
     await user.click(screen.getByRole("button", { name: "Selection" }));
@@ -145,11 +150,15 @@ describe("Editor command and inspector integration", () => {
     await user.click(screen.getByRole("button", { name: "Checks" }));
     expect(screen.getByText(/Stale: model revision changed/)).toBeVisible();
     expect(
-      screen.getByRole("button", { name: /Reveal lab-obstacle \/ lab-conflict/ }),
+      screen.getByRole("button", {
+        name: "Inspect occupied-volume conflict: Brick 2 × 2 · lab-obstacle, Brick 2 × 2 · lab-conflict",
+      }),
     ).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "Recalculate checks" }));
     expect(screen.queryByText(/Stale: model revision changed/)).not.toBeInTheDocument();
     await user.click(screen.getByText(/Not checked ·/));
-    expect(screen.getByRole("button", { name: "Inspect unchecked lab-unsupported" })).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Inspect unchecked Round brick 2 × 2 · lab-unsupported" }),
+    ).toBeVisible();
   });
 });
