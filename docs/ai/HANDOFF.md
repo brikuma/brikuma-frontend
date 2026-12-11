@@ -103,7 +103,7 @@ The [requirement register](../editor/README.md) maps EDR-001–036 to implementa
 
 ## Verification and review
 
-Use the pinned existing Node 22.23.2 / npm 10.9.8 toolchain. No dependency or lockfile changed. Production and complete npm advisory audits reported zero known vulnerabilities in the specialist baseline; they were not repeated for this follow-up. The existing time-limited ESLint 9 maintenance exception remains in the [dependency register](../engineering/DEPENDENCIES.md). Existing architecture, hook and CI gates remain enabled.
+Use the existing toolchain pinned in `.node-version` and `package.json`. No dependency or lockfile changed. Production and complete npm advisory audits reported zero known vulnerabilities in the specialist baseline; they were not repeated for this follow-up. The existing time-limited ESLint 9 maintenance exception remains in the [dependency register](../engineering/DEPENDENCIES.md). Existing architecture, hook and CI gates remain enabled.
 
 Generated verification/review records in `artifacts/quality/` bind checks to the exact staged tree and lockfile. Source/build identities, command results and visual artifacts are in the evidence ledger; current raw files live under `artifacts/editor-ux/`. Independent review covers core boundaries, full-selection atomicity, hidden-member preservation, diagnostic focus, input ownership and code conventions. The exact commit/file inventory is generated after the child commit in `artifacts/editor-ux/delivery-manifest.json`.
 
