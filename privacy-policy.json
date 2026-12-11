@@ -28,6 +28,9 @@
     },
     "00f9e9532dc959430499d1a5e4cb1089ea558fe0": {
       "private-email": "Exact reviewed third-party notice inventory for three and @types/three 0.187.0 and @types/react 19.3.3. The email set is unchanged; only the version and integrity lines of the three packages change."
+    },
+    "749bc9b3d5a456b0424882824c3fd03743911ce2": {
+      "private-email": "Exact reviewed third-party notice inventory for next 16.5.1. No email address is added; one is dropped because next's bundled is-animated notice is replaced by one with another copyright holder and year. next no longer bundles jest-worker, @next/env ships its own MIT license file, the MIT notice of @next/safe-image-optimization 0.0.5 is added, and the version and integrity lines of next, @next/env and @swc/helpers change."
     }
   }
 }
