@@ -1,5 +1,20 @@
 # Acceptance and evidence
 
+## Focus canvas resize bound — 2026-12-11
+
+Hosted push run `48382697556`, for commit `5ca14416a` of pull request #48, failed FE-004's studio assembly case on both attempts at `responsive.spec.ts:151` (`Expected: 1440`, `Received: 848`, `Timeout: 5000ms`), so `required` failed; pull-request run `48382956496` on the same tree passed. 848 pixels is the unfocused canvas: 1440 minus the 56-pixel navigation and the 256- and 280-pixel panels. Only the retry recorded a trace, in the run's `playwright-failure` artifact. In it, the Focus canvas click runs from 46.42 to 46.75 seconds; the snapshot at 46.78 seconds shows both panels collapsed and the canvas still at `width: 848px`; the assertion polls from 46.78 to 51.82 seconds and fails; the snapshot at 55.24 seconds, after no further action, shows the canvas at `width: 1440px`. Five of the six other clicks took 3.1 to 6.7 seconds, and a full-page screenshot took 11.0 seconds.
+
+Locally, on macOS 27.2.1 with Node 22.23.2 and npm 10.9.8, against the production preview, a throwaway spec (not committed) repeated the case's steps up to the click and recorded when the canvas style reached 1440 pixels. To do so it counted animation frames and observed the click and the canvas style, which the real case does not do:
+
+- Google Chrome 158.0.8127.108 with the local profile: 70 to 77 ms after the click, in three runs.
+- The CI profile (`CI=1`, Playwright's Chromium 153.0.8010.12 with the SwiftShader flags): about 1.4 seconds in two runs. CDP CPU throttling of 6× and 16× gave 1.6 and 1.9 seconds, and device pixel ratios 2 and 3 gave 1.7 and 1.8 seconds.
+- The CI profile at macOS's background priority (`taskpolicy -b`, which starts the test run with `PRIO_DARWIN_BG`): from 0.2 to 10.0 seconds. With the original assertion, two of three runs passed and one failed with the hosted error; its canvas reached 1440 pixels 5.36 seconds after the click. With the 20-second bound, four of four runs passed, three of them after 9.5 to 10.0 seconds.
+- With the canvas container pinned at its unfocused width, the 20-second assertion failed with `Received: 848` and `Timeout: 20000ms`, so it still detects a canvas that does not follow the layout.
+
+The changed case itself passed once in each profile: in 2.6 seconds with the local profile, and in runs that Playwright reported as 37.4 seconds and 2.1 minutes with the CI profile and at background priority (the CI line reporter gives no time per case). In the background-priority probes the click came 80 to 94 seconds after the page opened, so there the 120-second case budget, not the 20-second bound, was the nearer limit. On the hosted runner, the passing pull-request run spent about 75 seconds on the whole case, by its log times, and the new bound lets this assertion wait at most 15 seconds longer than before. A runner slow enough to need the full 20 seconds here would probably be close to the case budget too.
+
+[FE-DEC-035](../DECISIONS.md#fe-dec-035-focus-canvas-resize-assertion-bound) bounds only this assertion at 20 seconds. Background priority is a local stand-in for the hosted runner, not a reproduction of its hardware, and the hosted runner was not measured directly. Whether 20 seconds holds on hosted runs is shown only by the runs that follow.
+
 ## Label in Name with axe 4.14.1 — 2026-12-04
 
 Dependabot's update of `@axe-core/playwright` and `axe-core` from 4.13.0 to 4.14.1 (pull request #33) failed the hosted accessibility suite on `label-content-name-mismatch` (WCAG 2.5.3, Label in Name): a control's accessible name must contain the text it shows. Axe 4.14.1 runs that rule for the `wcag21a` tag that `a11y.spec.ts` selects; 4.13.0 reported nothing on the same pages. The hosted run showed only the first failing check, because CI stops after one failed case.

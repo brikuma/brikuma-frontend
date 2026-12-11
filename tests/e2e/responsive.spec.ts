@@ -148,7 +148,8 @@ test("FE-004: studio assembly views preserve the model and context-loss fallback
   await page.screenshot({ path: "artifacts/screenshots/editor-roof-access.png", fullPage: true });
   await openDetails(page, "Project tools");
   await page.getByRole("button", { name: "Focus canvas", exact: true }).click();
-  await expect(page.locator("canvas")).toHaveJSProperty("clientWidth", 1440);
+  // In CI the canvas can take the focused width seconds after the click (FE-DEC-035).
+  await expect(page.locator("canvas")).toHaveJSProperty("clientWidth", 1440, { timeout: 20000 });
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>

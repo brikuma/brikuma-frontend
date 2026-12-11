@@ -1,5 +1,9 @@
 # Frontend handoff
 
+## Focus canvas resize bound checkpoint — 2026-12-11
+
+The push run of #48 failed FE-004's studio assembly case on both attempts: the canvas had not taken its focused width when the five-second assertion timeout expired, and the retry's trace shows it at that width 8.8 seconds after the click began, with no further action. [FE-DEC-035](../DECISIONS.md#fe-dec-035-focus-canvas-resize-assertion-bound) gives that one assertion 20 seconds; [acceptance](../delivery/ACCEPTANCE.md#focus-canvas-resize-bound--2026-12-11) records the trace, the local measurements and what they do not show. Next: after this merges, rebase #48 onto `main`, so that its push and pull-request runs carry the bound.
+
 ## Label in Name checkpoint — 2026-12-04
 
 Dependabot's #33 (axe 4.13.0 → 4.14.1) is red because axe 4.14 checks Label in Name (WCAG 2.5.3). This change fixes the three failing accessibility checks, the structure group row that a further pass found, and two Checks panel buttons that review found in a state the suite does not reach; [acceptance](../delivery/ACCEPTANCE.md#label-in-name-with-axe-4141--2026-12-04) records the elements, the renamed controls, the local 4.14.1 evidence and what was not checked. Its own CI still runs 4.13.0, so it shows no regression only. Next: after it merges, Dependabot rebases #33; merge #33 only when its CI, which then runs 4.14.1 on this source, passes.
