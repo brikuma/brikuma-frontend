@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Let the FE-004 browser check wait up to 20 seconds for the canvas to follow Focus canvas, as its waits for canvas visibility and scene readiness do: in a CI run, the canvas took the new width seconds after the click.
+
 - Make accessible names contain the visible text (WCAG 2.5.3, Label in Name), which axe 4.14 checks. Workspace and catalog cards wrap their link or button around the title (and a catalog card's preview) and stretch it over the card, and a structure group's Select button covers its piece count in the same way. A card's focus ring now shows at its edge, also on cards that clip their overflow. The viewport's Orbit, Focus and Disassemble/Assemble buttons are named after those words, and the Checks panel's conflict and unchecked-piece buttons include the text they show.
 
 - Select Playwright's full Chromium headless browser in CI, including the explicitly WebGL-disabled fallback check.

@@ -34,6 +34,8 @@ In CI, Playwright uses line and GitHub reporters alongside the existing HTML rep
 
 The default whole-journey timeout is 120 seconds in CI and 30 seconds locally. This cumulative execution budget is separate from the unchanged five-second default assertion timeout; existing explicit 60- and 90-second test overrides remain unchanged. The hosted deterministic job has a thirty-minute deadline for checks, build, browser journeys and accessibility together. Retry count, fail-fast behavior, assertions and required jobs remain unchanged. These execution budgets accommodate constrained CI rendering; they are not UI response-time targets or performance acceptance evidence. [FE-DEC-024](../DECISIONS.md#fe-dec-024-ci-browser-execution-budgets) records the reason and limits, and [acceptance](../delivery/ACCEPTANCE.md#ci-browser-execution-budgets--2026-09-25) separates local simulation from hosted results.
 
+Every browser test's wait for scene readiness, and the responsive cases' waits for the canvas after opening a project, state explicit 20-second bounds. [FE-DEC-035](../DECISIONS.md#fe-dec-035-focus-canvas-resize-assertion-bound) gives the same bound to FE-004's assertion on the canvas width after Focus canvas; its expected width is unchanged, and like the budgets above the bound is not a UI response-time target.
+
 Remote protections are owner configuration: require the frontend `required` job, disallow bypass/force push, require review of policies/workflows. No remote protection is configured by a local file. Local hook timings and actual results are recorded in acceptance, not presumed passed.
 
 ## Verified static build delivery
