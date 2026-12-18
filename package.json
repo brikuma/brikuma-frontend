@@ -38,7 +38,7 @@
     "privacy:test": "python3 -B scripts/privacy_test.py && python3 -B scripts/github_policy_test.py"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "1.1.23",
+    "@radix-ui/react-dialog": "1.3.4",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.1",
     "lucide-react": "1.84.0",
